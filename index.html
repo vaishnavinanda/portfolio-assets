@@ -273,6 +273,7 @@ body::after{content:"";position:fixed;inset:0;z-index:250;pointer-events:none;op
 /* deck viewer */
 .viewer{position:fixed;inset:0;z-index:300;background:#050509;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);visibility:hidden;clip-path:circle(0 at var(--cx,50%) var(--cy,50%));transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility .85s}
 .viewer.open{visibility:visible;clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
+.viewer.open.done{clip-path:none}
 .viewer .v-frame{transition:transform .9s var(--ease) .15s,opacity .6s .15s}
 .viewer:not(.open) .v-frame{transform:scale(.85) rotate(-2deg);opacity:0}
 .v-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px}
@@ -284,11 +285,11 @@ body::after{content:"";position:fixed;inset:0;z-index:250;pointer-events:none;op
 .icon:hover{background:#fff;color:#111}
 .icon:disabled{opacity:.2;pointer-events:none}
 .v-stage{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 24px;min-height:0}
-.v-frame{position:relative;width:min(100%,calc((100svh - 200px)*16/9));aspect-ratio:16/9;perspective:1600px}
-.v-slide{position:absolute;inset:0;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 60px -20px rgba(255,95,168,.35);opacity:0;transform:translateX(calc(var(--dir,1)*8%)) scale(.94) rotateY(calc(var(--dir,1)*-6deg));filter:brightness(.6);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease);pointer-events:none}
+.v-frame{position:relative;width:min(100%,calc((100svh - 200px)*16/9));aspect-ratio:16/9}
+.v-slide{position:absolute;inset:0;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 60px -20px rgba(255,95,168,.35);opacity:0;transform:translateX(calc(var(--dir,1)*8%)) scale(.94);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
 .v-slide img{width:100%;height:100%;object-fit:contain;background:#fff}
-.v-slide.cur{opacity:1;transform:none;filter:none;pointer-events:auto;z-index:2}
-.v-slide.prev{opacity:0;transform:translateX(calc(var(--dir,1)*-10%)) scale(.9) rotateY(calc(var(--dir,1)*6deg))}
+.v-slide.now{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.v-slide.prev{opacity:0;transform:translateX(calc(var(--dir,1)*-10%)) scale(.9)}
 .v-bottom{display:flex;align-items:center;gap:16px;padding:14px 24px 22px}
 .v-thumbs{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding:4px 2px}
 .v-thumbs::-webkit-scrollbar{display:none}
@@ -688,19 +689,19 @@ const tick=()=>{ $("#clock").textContent=new Date().toLocaleTimeString("en-IN",{
 const V={deck:null,i:1,el:$("#viewer"),frame:$("#vframe"),last:null};
 function openDeck(di,slide,fromHash){ if(fromHash){ LX=innerWidth/2; LY=innerHeight/2; } const d=DECKS[di]; V.deck=di; V.last=document.activeElement;
   $("#vname").textContent=d.name; $("#vq").textContent=d.q;
-  V.frame.innerHTML=Array.from({length:d.n},(_,k)=>`<div class="v-slide" data-k="${k+1}"><img src="${src(d.id,k+1)}" alt="${d.name}, slide ${k+1} of ${d.n}" ${k>1?'loading="lazy"':""}></div>`).join("");
-  $("#vthumbs").innerHTML=Array.from({length:d.n},(_,k)=>`<button data-k="${k+1}" aria-label="Slide ${k+1}"><img src="${src(d.id,k+1)}" alt="" loading="lazy"></button>`).join("");
+  V.frame.innerHTML=Array.from({length:d.n},(_,k)=>`<div class="v-slide" data-k="${k+1}"><img src="${src(d.id,k+1)}" alt="${d.name}, slide ${k+1} of ${d.n}" decoding="async"></div>`).join("");
+  $("#vthumbs").innerHTML=Array.from({length:d.n},(_,k)=>`<button data-k="${k+1}" aria-label="Slide ${k+1}"><img src="${src(d.id,k+1)}" alt=""></button>`).join("");
   $("#vnextdeck").textContent="Next: "+DECKS[(di+1)%DECKS.length].name+" →";
   V.el.style.setProperty("--cx",LX+"px"); V.el.style.setProperty("--cy",LY+"px");
-  V.el.classList.add("open"); document.body.style.overflow="hidden"; go(slide||1,1,true,fromHash); setTimeout(()=>$("#vclose").focus({preventScroll:true}),50); }
+  V.el.classList.remove("done"); V.el.classList.add("open"); clearTimeout(V.t); V.t=setTimeout(()=>V.el.classList.add("done"),900); document.body.style.overflow="hidden"; go(slide||1,1,true,fromHash); setTimeout(()=>$("#vclose").focus({preventScroll:true}),50); }
 function go(k,dir,instant,fromHash){ const d=DECKS[V.deck]; k=Math.max(1,Math.min(d.n,k)); const old=V.i; V.i=k; dir=dir||(k>=old?1:-1); V.frame.style.setProperty("--dir",dir);
-  V.frame.querySelectorAll(".v-slide").forEach(s=>{ const n=+s.dataset.k; s.classList.remove("cur","prev"); if(n===k) s.classList.add("cur"); else if(n===old&&!instant) s.classList.add("prev"); });
+  V.frame.querySelectorAll(".v-slide").forEach(s=>{ const n=+s.dataset.k; s.classList.remove("now","prev"); if(n===k) s.classList.add("now"); else if(n===old&&!instant) s.classList.add("prev"); });
   document.querySelectorAll("#vthumbs button").forEach(b=>{ const on=+b.dataset.k===k; b.classList.toggle("on",on); if(on){ const T=$("#vthumbs"); T.scrollTo({left:b.offsetLeft-(T.clientWidth-b.offsetWidth)/2,behavior:"smooth"}); } });
   $("#vcount").textContent=String(k).padStart(2,"0")+" / "+String(d.n).padStart(2,"0"); $("#vbar").style.width=(k/d.n*100)+"%";
   $("#vprev").disabled=k===1; $("#vnext").disabled=k===d.n;
   [k+1,k+2].forEach(n=>{ if(n<=d.n){ const im=new Image(); im.src=src(d.id,n);} });
   const h="#deck/"+d.id+"/"+k; if(!fromHash&&location.hash!==h) history.replaceState(null,"",h); }
-function closeDeck(){ V.el.classList.remove("open"); document.body.style.overflow=""; V.deck=null; history.replaceState(null,"",location.pathname+location.search+"#work"); if(V.last) V.last.focus({preventScroll:true}); }
+function closeDeck(){ clearTimeout(V.t); V.el.classList.remove("open","done"); document.body.style.overflow=""; V.deck=null; history.replaceState(null,"",location.pathname+location.search+"#work"); if(V.last) V.last.focus({preventScroll:true}); }
 $("#vprev").onclick=()=>go(V.i-1,-1); $("#vnext").onclick=()=>go(V.i+1,1); $("#vclose").onclick=closeDeck;
 $("#vthumbs").onclick=e=>{ const b=e.target.closest("button"); if(b) go(+b.dataset.k); };
 $("#vnextdeck").onclick=()=>openDeck((V.deck+1)%DECKS.length,1);
