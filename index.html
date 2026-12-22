@@ -60,7 +60,7 @@ a{color:inherit}
 @keyframes worldin{from{opacity:0;transform:translateX(30%) rotate(-20deg) scale(.4)}}
 .mewrap{position:absolute;inset:0;z-index:3;display:block;transition:opacity .6s;translate:calc(var(--mx,0)*14px) calc(var(--p,0)*60px);scale:calc(1 + var(--p,0)*.07);transform-origin:50% 100%;
   -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 97%);mask-image:linear-gradient(to bottom,#000 62%,transparent 97%);animation:rise 1.4s .2s var(--ease) both}
-.me{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 100%;filter:saturate(.9) contrast(1.03) brightness(.97) drop-shadow(0 0 2px rgba(235,225,255,.5)) drop-shadow(0 0 28px rgba(167,159,240,.45))}
+.me{display:block;background:no-repeat 50% 100%/contain;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 100%;filter:saturate(.9) contrast(1.03) brightness(.97) drop-shadow(0 0 2px rgba(235,225,255,.5)) drop-shadow(0 0 28px rgba(167,159,240,.45))}
 .melight,.meshade{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 100%;mask-position:50% 100%;opacity:0;transition:opacity 1s}
 .mewrap.lit .melight,.mewrap.lit .meshade{opacity:1}
 .melight{opacity:0}.mewrap.lit .melight{opacity:.7}
@@ -420,7 +420,7 @@ body::after{content:"";position:fixed;inset:0;z-index:250;pointer-events:none;op
       <circle cx="100" cy="100" r="98" fill="none" stroke="#FFF0F7" stroke-opacity=".5" stroke-width="1.2"></circle>
     </svg>
     <span class="halo" aria-hidden="true"></span>
-    <span class="mewrap" id="meWrap" style="opacity:0"><img class="me" id="heroPhoto" onerror="this.style.visibility='hidden'" src="me/hero-illustration.webp" alt="Portrait of Vaishnavi Nanda Kandala"><span class="melight" aria-hidden="true"></span><span class="meshade" aria-hidden="true"></span></span>
+    <span class="mewrap" id="meWrap" style="opacity:0"><span class="me" id="heroPhoto" role="img" aria-label="Portrait of Vaishnavi Nanda Kandala"></span><span class="melight" aria-hidden="true"></span><span class="meshade" aria-hidden="true"></span></span>
     <span class="mist" aria-hidden="true"><i></i><i></i></span>
     <span class="world" aria-hidden="true">World</span>
   </h1>
@@ -666,11 +666,10 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ cou
 if(!RM) document.querySelectorAll("[data-count]").forEach(el=>cio.observe(el));
 
 /* photos: blended portrait lit by the moon; Shipfolio photo as a soft fallback */
-(function(){ const hp=$("#heroPhoto"), w=$("#meWrap"), fb=hp.getAttribute("src"), t=new Image(); hp.removeAttribute("src");
-  t.crossOrigin="anonymous";
-  t.onload=()=>{ hp.onerror=null; hp.src=t.src; hp.style.visibility=""; w.style.opacity="";
-    w.querySelectorAll(".melight,.meshade").forEach(l=>{ l.style.webkitMaskImage=l.style.maskImage="url("+t.src+")"; }); w.classList.add("lit"); };
-  t.onerror=()=>{ w.classList.add("raw"); hp.src=fb; w.style.opacity=""; };
+(function(){ const hp=$("#heroPhoto"), w=$("#meWrap"), t=new Image();
+  t.onload=()=>{ const u="url("+HERO+")"; hp.style.backgroundImage=u; w.style.opacity="";
+    w.querySelectorAll(".melight,.meshade").forEach(l=>{ l.style.webkitMaskImage=l.style.maskImage=u; }); w.classList.add("lit"); };
+  t.onerror=()=>{ w.style.opacity=""; };
   t.src=HERO; })();
 document.querySelectorAll("img.ph[data-ph]").forEach(im=>{ im.style.display="none"; im.onload=()=>im.style.display=""; im.onerror=()=>im.remove(); im.src=IMG_BASE+im.dataset.ph; });
 SNAPS.forEach(([f,l],i)=>{ const im=new Image(); im.onload=()=>{ $("#snaps").insertAdjacentHTML("beforeend",`<figure class="snap" style="--r:${i%2?3:-3}deg"><img src="${im.src}" alt="${l}">${l}</figure>`); }; im.src=IMG_BASE+f; });
