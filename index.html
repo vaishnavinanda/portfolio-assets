@@ -649,7 +649,7 @@ const nio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) docu
 
 /* count-up */
 function countUp(el){ const raw=el.dataset.count, m=raw.match(/[\d,.]+/); if(!m) return; const num=parseFloat(m[0].replace(/,/g,"")), dec=(m[0].split(".")[1]||"").length, comma=m[0].includes(","), pre=raw.slice(0,m.index), post=raw.slice(m.index+m[0].length), t0=performance.now();
-  const step=t=>{ const k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); let s=(num*e).toFixed(dec); if(comma) s=Number(s).toLocaleString("en-IN",{minimumFractionDigits:dec,maximumFractionDigits:dec}); el.textContent=pre+s+post; if(k<1) requestAnimationFrame(step); else el.textContent=raw; }; requestAnimationFrame(step); }
+  const step=t=>{ const k=Math.max(0,Math.min(1,(t-t0)/1400)), e=1-Math.pow(1-k,3); let s=(num*e).toFixed(dec); if(comma) s=Number(s).toLocaleString("en-IN",{minimumFractionDigits:dec,maximumFractionDigits:dec}); el.textContent=pre+s+post; if(k<1) requestAnimationFrame(step); else el.textContent=raw; }; requestAnimationFrame(step); }
 const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target);} }),{threshold:.6});
 if(!RM) document.querySelectorAll("[data-count]").forEach(el=>cio.observe(el));
 
