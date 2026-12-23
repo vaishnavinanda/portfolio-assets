@@ -165,6 +165,45 @@ footer .wrap{font-family:var(--mono);text-transform:none}
 .ab .pic{background:none;aspect-ratio:auto;max-width:520px;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
 .ab .pic img{height:auto;filter:grayscale(1) contrast(1.08) brightness(1.02)}
 
+
+/* smoothness + touch */
+html{scroll-behavior:auto}
+a,button{-webkit-tap-highlight-color:transparent}
+.slides img{opacity:0;transition:opacity .6s var(--ease)}
+.slides img.ok{opacity:1}
+.view.show{will-change:auto}
+@media (hover:none){
+  .xr figure img{filter:none}
+  .row:hover{padding-left:0}
+  .next:hover b{transform:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  #home{min-height:0;height:calc(100svh - 64px)}
+  .stage{inset:30px 0 150px;perspective:1000px;perspective-origin:50% 42%}
+  .tile span{font-size:12px}
+  .intro{font-size:15px;line-height:1.5;bottom:22px}
+  .ph h1{font-size:clamp(44px,15vw,80px)}
+  .pj h1{font-size:clamp(44px,14vw,80px)}
+  .meta{gap:18px;margin:36px 0 22px}
+  .slides{gap:8px;margin:0 -16px}
+  .note h3{font-size:22px}
+  .next{padding:48px 0 80px}
+  .ab{gap:28px;padding-bottom:48px}
+  .ab .pic{max-width:300px;margin:0 auto}
+  .ab h2{font-size:24px}
+  .stats{margin-bottom:64px}
+  .stat{padding:18px 12px 18px 0}
+  .stat b{font-size:40px}
+  .stat span{font-size:14px}
+  .xr{padding:22px 0}
+  .xr figure{max-width:none}
+  .ct .line{font-size:18px}
+  .btn{min-height:48px}
+  .rz .bar{padding:10px 16px}
+  .rz .body{padding:12px}
+}
+
 @media (max-width:900px){
   .ab{grid-template-columns:1fr}
   .ab .pic{max-width:420px}
@@ -331,7 +370,7 @@ function project(id){
   const p=P[i], nx=P[(i+1)%P.length];
   $("#pj").innerHTML=`<div class="ph" style="padding-bottom:0"><h1>${p.name}</h1><p class="sub">${p.tag}</p></div>
   <div class="meta"><div><p>Brand</p><p>${p.name}</p></div><div><p>Year</p><p>2026</p></div><div><p>Type</p><p>Independent brand study</p></div><div><p>Category</p><p>${p.cat}</p></div></div>
-  <div class="slides">${Array.from({length:p.n},(_,k)=>`<img src="${slide(p.id,k+1)}" alt="${p.name}, slide ${k+1} of ${p.n}" ${k>1?'loading="lazy"':""} decoding="async">`).join("")}</div>
+  <div class="slides">${Array.from({length:p.n},(_,k)=>`<img src="${slide(p.id,k+1)}" alt="${p.name}, slide ${k+1} of ${p.n}" ${k>1?'loading="lazy"':""} decoding="async" onload="this.classList.add('ok')">`).join("")}</div>
   <div class="note"><p>The pick</p><h3>${p.pick}</h3></div>
   <a class="next" href="#/work/${nx.id}"><small>Next project</small><b>${nx.name} →</b></a>`;
 }
@@ -353,17 +392,17 @@ addEventListener("hashchange",route);
 /* 3D ring */
 const ring=$("#ring"), stage=$("#stage"); let tiles=[], ang=0, vel=RM?0:-.06, drag=null, run=false, lastT=0, moved=0;
 function build(){
-  const W=innerWidth, w=W<640?Math.min(W*.46,220):Math.min(W*.2,300), R=W<640?Math.max(w*1.55,W*.44):Math.min(W*.36,520);
+  const W=innerWidth, M=W<640, w=M?Math.min(W*.62,280):Math.min(W*.2,300), R=M?w*1.9:Math.min(W*.36,520);
   ring.style.setProperty("--w",w+"px"); ring.dataset.r=R;
   ring.innerHTML=P.map((p,i)=>`<a class="tile" href="#/work/${p.id}" data-i="${i}" aria-label="Open ${p.name}"><img src="${thumb(p.id)}" alt="" draggable="false"><span>${pad(i)} ${p.name}</span></a>`).join("");
   tiles=[...ring.children];
 }
 function frame(t){
-  if(!run) return;
+  if(!run) return; if(document.hidden){ lastT=0; requestAnimationFrame(frame); return; }
   const dt=Math.min(50,t-(lastT||t)); lastT=t;
   if(!drag){ ang+=vel*dt/16; vel+=((RM?0:-.06)-vel)*.02; }
   const R=+ring.dataset.r, n=tiles.length;
-  ring.style.transform=`translateZ(${-R*0.35}px) rotateX(-9deg) rotateY(${ang}deg)`;
+  ring.style.transform=`translateZ(${-R*(innerWidth<640?1.25:0.35)}px) rotateX(-9deg) rotateY(${ang}deg)`;
   let best=-1, bz=-1e9;
   tiles.forEach((el,i)=>{ const a=i*360/n; el.style.transform=`rotateY(${a}deg) translateZ(${R}px)`; const z=Math.cos((a+ang)*Math.PI/180); if(z>bz){bz=z;best=i;} el.style.opacity=(.35+.65*Math.max(0,(z+1)/2)).toFixed(2); });
   tiles.forEach((el,i)=>el.classList.toggle("front",i===best));
