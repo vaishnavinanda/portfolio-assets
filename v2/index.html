@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaishnavi Nanda — Brand studies</title>
+<meta name="description" content="Vaishnavi Nanda Kandala. Licensed architect and Masters' Union PGP candidate. Ten independent brand studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d0d;--mute:#8a8a8a;--line:#e6e6e6;--bg:#fff;--mono:"Space Mono",ui-monospace,Menlo,monospace;--head:"Archivo Black","Arial Black",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:16px;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+.cap{text-transform:uppercase;letter-spacing:.02em}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
+.logo .short{display:none}
+.logo{font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:.02em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+nav{display:flex;gap:clamp(16px,4vw,64px)}
+nav a{font-weight:700;font-size:14px;text-transform:uppercase;min-height:44px;display:flex;align-items:center;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+
+/* views */
+main{padding-top:72px;min-height:100svh}
+.view{display:none;animation:fade .6s var(--ease)}
+.view.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+
+/* home ring */
+#home{height:calc(100svh - 72px);min-height:560px;position:relative;overflow:hidden}
+.stage{position:absolute;inset:0 0 120px;perspective:1400px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tile{position:absolute;width:var(--w);aspect-ratio:16/9;left:calc(var(--w)/-2);top:calc(var(--w)*-0.28125);transform-style:preserve-3d;backface-visibility:visible}
+.tile img{width:100%;height:100%;object-fit:cover;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.tile span{position:absolute;left:0;top:calc(100% + 8px);font-size:11px;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .3s}
+.tile.front span{opacity:1}
+.intro{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:min(720px,100% - 48px);text-align:center;font-size:13px;line-height:1.55;text-transform:uppercase}
+.hint{position:absolute;right:24px;bottom:40px;font-size:11px;color:var(--mute);text-transform:uppercase}
+
+/* page heads */
+.ph{padding:96px 0 72px}
+.ph h1{font-family:var(--head);font-weight:400;font-size:clamp(40px,11.5vw,180px);line-height:.85;letter-spacing:-.02em;text-transform:uppercase}
+
+/* works list */
+.rows{border-top:1px solid var(--line);margin-bottom:120px}
+.row{display:grid;grid-template-columns:60px minmax(0,1.2fr) minmax(0,1.6fr) 70px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;text-transform:uppercase;min-height:52px;position:relative;transition:padding .35s var(--ease)}
+.row:hover{padding-left:10px}
+.row .t{font-weight:700}
+.row .m{color:#4a4a4a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .y{text-align:right}
+.peek{position:fixed;width:300px;aspect-ratio:16/9;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .2s,transform .3s var(--ease)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+/* project page */
+.pj h1{font-family:var(--head);font-weight:400;font-size:clamp(48px,9vw,130px);line-height:.9;text-transform:uppercase;letter-spacing:-.01em}
+.pj .sub{font-weight:700;font-size:clamp(18px,2.2vw,28px);margin-top:14px;max-width:30ch}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:56px 0 28px;font-size:13px;text-transform:uppercase}
+.meta p:first-child{color:var(--mute);margin-bottom:6px}
+.slides{display:grid;gap:14px}
+.slides img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f3f3f3}
+.note{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:56px 0;border-bottom:1px solid var(--line)}
+.note p:first-child{font-size:13px;text-transform:uppercase;color:var(--mute)}
+.note h3{font-weight:700;font-size:clamp(20px,2.4vw,30px);line-height:1.3;max-width:34ch}
+.next{display:block;padding:72px 0 120px}
+.next small{display:block;font-size:13px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.next b{font-family:var(--head);font-weight:400;font-size:clamp(40px,8vw,110px);line-height:.9;text-transform:uppercase;display:inline-block;transition:transform .4s var(--ease)}
+.next:hover b{transform:translateX(16px)}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start;padding-bottom:80px}
+.ab .pic{background:#efe9f7;aspect-ratio:4/5;overflow:hidden}
+.ab .pic img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.ab h2{font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.3;margin-bottom:24px}
+.ab p{font-size:16px;color:#333;margin-bottom:16px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 100px}
+.stat{padding:26px 18px 26px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(30px,3.6vw,52px);line-height:1}
+.stat span{display:block;font-size:12px;text-transform:uppercase;margin-top:10px;color:#444}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);font-weight:700;font-size:13px;text-transform:uppercase;transition:background .25s,color .25s}
+.btn:hover,.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#fff;color:var(--ink)}
+
+/* experience */
+.xp{border-top:1px solid var(--line);margin-bottom:60px}
+.xr{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,320px);gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.xr .d{font-size:13px;text-transform:uppercase;color:var(--mute);padding-top:6px}
+.xr h3{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.05;text-transform:uppercase}
+.xr .r{font-size:13px;text-transform:uppercase;margin-top:6px;font-weight:700}
+.xr ul{list-style:none;margin-top:12px;font-size:14px;color:#333}
+.xr li{padding-left:16px;position:relative}
+.xr li::before{content:"—";position:absolute;left:0}
+.xr figure img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1);transition:filter .5s}
+.xr:hover figure img{filter:none}
+.xr figcaption{font-size:11px;text-transform:uppercase;margin-top:6px;color:var(--mute)}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-bottom:120px}
+.awards div{padding:22px 18px 22px 0;font-size:13px;text-transform:uppercase}
+.awards b{display:block;margin-bottom:4px}
+
+/* contact */
+.ct{padding-bottom:120px}
+.ct .mail{display:inline-block;font-family:var(--head);font-weight:400;font-size:clamp(22px,4.4vw,60px);line-height:1.1;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
+.ct .line{font-size:14px;text-transform:uppercase;margin:28px 0 36px;max-width:60ch}
+.ct .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 28px;font-size:11px;text-transform:uppercase;color:var(--mute)}
+
+/* resume viewer */
+.rz{position:fixed;inset:0;z-index:40;background:rgba(255,255,255,.97);display:none;flex-direction:column}
+.rz.open{display:flex}
+.rz .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.rz .body{flex:1;overflow:auto;padding:24px}
+.rz .body img{width:min(880px,100%);margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,.12)}
+
+@media (max-width:900px){
+  .ab{grid-template-columns:1fr}
+  .ab .pic{max-width:420px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .xr{grid-template-columns:1fr;gap:10px}
+  .xr figure{max-width:420px}
+  .meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{width:min(100% - 32px,1280px)}
+  header .wrap{min-height:64px}
+  main{padding-top:64px}
+  .logo{font-size:15px}
+  nav{gap:14px}
+  nav a{font-size:12px}
+  #home{height:calc(100svh - 64px)}
+  .stage{bottom:170px}
+  .intro{font-size:12px;bottom:28px}
+  .hint{display:none}
+  .ph{padding:56px 0 44px}
+  .row{grid-template-columns:36px minmax(0,1fr) 46px;gap:10px}
+  .row .m{display:none}
+  .note{grid-template-columns:1fr;gap:10px;padding:40px 0}
+  .awards{grid-template-columns:1fr}
+  .peek{display:none}
+}
+@media (max-width:480px){.logo .full{display:none}.logo .short{display:inline} nav{gap:10px} nav a{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#/"><span class="full">Vaishnavi Nanda</span><span class="short">V. Nanda</span></a>
+    <nav aria-label="Main">
+      <a href="#/about" data-r="about">About</a>
+      <a href="#/works" data-r="works">Works</a>
+      <a href="#/experience" data-r="experience">Experience</a>
+      <a href="#/contact" data-r="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="home" aria-label="Home">
+    <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+    <p class="intro">I'm Vaishnavi Nanda, a licensed architect turned brand marketer, doing my PGP at Masters' Union. I spent years designing spaces for people. Now I study why they walk in, what they pick up, and why they come back.</p>
+    <p class="hint">Drag to spin · Click to open</p>
+  </section>
+
+  <section class="view" id="works" aria-label="Works">
+    <div class="wrap">
+      <div class="ph"><h1>Work</h1></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="view" id="project" aria-label="Project"><div class="wrap pj" id="pj"></div></section>
+
+  <section class="view" id="about" aria-label="About">
+    <div class="wrap">
+      <div class="ph"><h1>About</h1></div>
+      <div class="ab">
+        <div class="pic"><img src="../me/hero-illustration.webp" alt="Portrait of Vaishnavi Nanda Kandala"></div>
+        <div>
+          <h2>Why leave architecture? I'm not leaving design. I'm following it to where the decisions get made.</h2>
+          <p>I trained as an architect at CSIIT, JNAFAU, finished in the top 5% of my batch, and I'm registered with the Council of Architecture. At The Figmentist I worked on around ₹45 Cr of interior projects and gave 30+ client presentations.</p>
+          <p>Along the way I kept selling things. I built Moonstone Store, a D2C jewellery brand, and ran its sourcing, pricing, content and shipping myself. I started Studio Faye, an interiors consultancy. At The Art Code I ran content campaigns that brought in 50+ paid enrolments.</p>
+          <p>Now I'm at Masters' Union for a PGP in Technology &amp; Business Management, looking for brand marketing roles: budget, audience, and whether people actually come.</p>
+          <p style="margin-top:26px"><button class="btn solid" data-resume>Read my resume</button></p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Top 5%</b><span>of a B.Arch batch of 100</span></div>
+        <div class="stat"><b>~30%</b><span>participant-to-enrolment, The Art Code</span></div>
+        <div class="stat"><b>40+</b><span>orders in one day, Moonstone Store</span></div>
+        <div class="stat"><b>1st RU</b><span>among 60 teams, Perfora challenge</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="experience" aria-label="Experience">
+    <div class="wrap">
+      <div class="ph"><h1>Experience</h1></div>
+      <div class="xp" id="xp"></div>
+      <div class="awards">
+        <div><b>LIC Student of the Year</b>Among 180 students</div>
+        <div><b>NASA Fashion Trophy</b>Team lead, national finals</div>
+        <div><b>IIID Showcase Insider X</b>Volunteer lead, ~20,000 visitors</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="contact" aria-label="Contact">
+    <div class="wrap ct">
+      <div class="ph"><h1>Contact</h1></div>
+      <a class="mail" href="mailto:vaishnavi.kandala2027@mastersunion.org">vaishnavi.kandala2027@<wbr>mastersunion.org</a>
+      <p class="line">Now hiring? I'm open to brand marketing roles.</p>
+      <div class="acts">
+        <a class="btn solid" href="mailto:vaishnavi.kandala2027@mastersunion.org">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/vaishnavi-nanda" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button class="btn" data-resume>Resume</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Vaishnavi Nanda Kandala</span><span>Independent studies from public data. Not affiliated with or endorsed by the brands shown.</span><span>Gurugram</span></div></footer>
+
+<div class="peek" id="peek"><img alt=""></div>
+
+<div class="rz" id="rz" role="dialog" aria-modal="true" aria-label="Resume">
+  <div class="bar"><b class="cap">Resume</b><span style="display:flex;gap:10px"><a class="btn" href="../Vaishnavi-Nanda-Resume.pdf" download>Download PDF</a><button class="btn" id="rzx" aria-label="Close resume">Close</button></span></div>
+  <div class="body"><img id="rzimg" alt="Resume of Vaishnavi Nanda Kandala"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), A="../";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P=[
+ {id:"newme",name:"NEWME",n:9,cat:"Fashion & lifestyle",tag:"500 new styles a week. A margin that cannot pay for them.",pick:"Halve the range, double the depth.",k:"500 new styles a week"},
+ {id:"comet",name:"Comet",n:6,cat:"Fashion & lifestyle",tag:"Scarcity and scale pull in opposite directions.",pick:"A shoe built for the Indian foot.",k:"Rs 1,196 below Nike's icon price"},
+ {id:"mokobara",name:"Mokobara",n:6,cat:"Fashion & lifestyle",tag:"A good margin, spent on a heavy shop.",pick:"Sell the travel occasion, not the suitcase.",k:"Rs 305 Cr to break even"},
+ {id:"mamaearth",name:"Mamaearth",n:6,cat:"Beauty & grooming",tag:"Rs 200 crore of profit, bought with two levers that can reverse.",pick:"Hold the discipline, let scale work.",k:"33 paise of ads in every Rs 100"},
+ {id:"bombay-shaving",name:"Bombay Shaving Co.",n:6,cat:"Beauty & grooming",tag:"Revenue grew 139%. The profit is 0.3% of sales.",pick:"Make the blade the business.",k:"41.7% gross margin"},
+ {id:"blinkit",name:"Blinkit",n:6,cat:"Quick commerce",tag:"The model pays. The next 2,249 stores are the test.",pick:"Raise the basket, not the store count.",k:"Rs 525 average basket"},
+ {id:"zepto",name:"Zepto",n:6,cat:"Quick commerce",tag:"Zepto earns Rs 69 on an order and spends Rs 128 to deliver it.",pick:"Premiumise the basket.",k:"Rs 59 lost on every order"},
+ {id:"cred",name:"CRED",n:6,cat:"Fintech & tech",tag:"Every engine is capped.",pick:"Lend deeper.",k:"Rs 1,882 revenue per member"},
+ {id:"super-money",name:"super.money",n:6,cat:"Fintech & tech",tag:"The loss is a marketing number, not a product number.",pick:"Sell credit to users it already has.",k:"Rs 1.17 of marketing per rupee earned"},
+ {id:"boat",name:"boAt",n:6,cat:"Fintech & tech",tag:"boAt got profitable by getting smaller.",pick:"Become the accessories company.",k:"2.9% net margin"}
+];
+const XP=[
+ ["Jun '26 – Oct '27","Masters' Union","PGP, Technology & Business Management",[],"me/masters-union-cohort.webp","With my PGP class"],
+ ["Oct '26","Perfora One Day Challenge","Business Statistics · Masters' Union",["1st runner-up among 60 teams","Solved a real Perfora business case with statistical analysis"],"me/perfora-challenge.webp","1st runner-up"],
+ ["Jul '26 – Oct '26","Project Heist","Dropshipping · Co-founder",["~₹2 lakh in venture revenue over three months","Online sales and offline pop-ups for jewellery and accessories"],"me/project-heist.webp","Pop-up night"],
+ ["Dec '25 – May '26","The Figmentist","Architectural Designer",["30+ client presentations across 7+ projects","~₹45 Cr worth of interior projects"]],
+ ["May '25 – Nov '25","The Art Code","Social Media Strategist",["Supported 50+ paid enrolments (~₹12 lakh)","~30% participant-to-enrolment conversion"]],
+ ["Feb '25 – Now","Studio Faye","Founder",["~₹5 lakh from two clients in six months"]],
+ ["Sep '24 – Sep '25","Moonstone Store","Founder",["40+ orders in one day, organic campaign","1,000+ Instagram community, six pop-ups"]],
+ ["Sep '24 – Feb '25","GV Associates","Architectural Intern",["Contributed to 10 architectural projects"]],
+ ["Nov '20 – Jul '25","CSIIT, JNAFAU","B.Arch",["Top 5% of a batch of 100","Licensed architect, Council of Architecture"]]
+];
+const pad=i=>String(i+1).padStart(2,"0");
+const slide=(id,k)=>A+id+"-"+String(k).padStart(2,"0")+".webp";
+const thumb=id=>"thumbs/"+id+".webp";
+
+/* works list */
+$("#rows").innerHTML=P.map((p,i)=>`<a class="row" href="#/work/${p.id}" data-i="${i}"><span>${pad(i)}</span><span class="t">${p.name}</span><span class="m">Brand study · ${p.cat} · ${p.k}</span><span class="y">2026</span></a>`).join("");
+const peek=$("#peek"), pimg=peek.querySelector("img");
+if(matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove",e=>{ peek.style.left=e.clientX+"px"; peek.style.top=e.clientY+"px"; },{passive:true});
+  $("#rows").addEventListener("pointerover",e=>{ const r=e.target.closest(".row"); if(r){ pimg.src=thumb(P[+r.dataset.i].id); peek.classList.add("on"); } });
+  $("#rows").addEventListener("pointerleave",()=>peek.classList.remove("on"));
+}
+
+/* experience */
+$("#xp").innerHTML=XP.map(r=>`<div class="xr"><div class="d">${r[0]}</div><div><h3>${r[1]}</h3><div class="r">${r[2]}</div>${r[3].length?`<ul>${r[3].map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>${r[4]?`<figure><img src="${A+r[4]}" alt="${r[1]}: ${r[5]}" loading="lazy" decoding="async"><figcaption>${r[5]}</figcaption></figure>`:"<div></div>"}</div>`).join("");
+
+/* project page */
+function project(id){
+  const i=P.findIndex(p=>p.id===id); if(i<0) return go("works");
+  const p=P[i], nx=P[(i+1)%P.length];
+  $("#pj").innerHTML=`<div class="ph" style="padding-bottom:0"><h1>${p.name}</h1><p class="sub">${p.tag}</p></div>
+  <div class="meta"><div><p>Brand</p><p>${p.name}</p></div><div><p>Year</p><p>2026</p></div><div><p>Type</p><p>Independent brand study</p></div><div><p>Category</p><p>${p.cat}</p></div></div>
+  <div class="slides">${Array.from({length:p.n},(_,k)=>`<img src="${slide(p.id,k+1)}" alt="${p.name}, slide ${k+1} of ${p.n}" ${k>1?'loading="lazy"':""} decoding="async">`).join("")}</div>
+  <div class="note"><p>The pick</p><h3>${p.pick}</h3></div>
+  <a class="next" href="#/work/${nx.id}"><small>Next project</small><b>${nx.name} →</b></a>`;
+}
+
+/* router */
+function go(v){ location.hash="#/"+v; }
+function route(){
+  const h=location.hash.replace(/^#\/?/,""), parts=h.split("/"), v=parts[0]||"home";
+  let show=v;
+  if(v==="work"&&parts[1]){ project(parts[1]); show="project"; }
+  if(!document.getElementById(show)) show="home";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("show",s.id===show));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(show==="project"?"works":show)));
+  document.querySelector("footer").style.display=show==="home"?"none":"";
+  scrollTo(0,0); ringOn(show==="home");
+}
+addEventListener("hashchange",route);
+
+/* 3D ring */
+const ring=$("#ring"), stage=$("#stage"); let tiles=[], ang=0, vel=RM?0:-.06, drag=null, run=false, lastT=0, moved=0;
+function build(){
+  const W=innerWidth, w=W<640?Math.min(W*.46,220):Math.min(W*.2,300), R=W<640?Math.max(w*1.55,W*.44):Math.min(W*.36,520);
+  ring.style.setProperty("--w",w+"px"); ring.dataset.r=R;
+  ring.innerHTML=P.map((p,i)=>`<a class="tile" href="#/work/${p.id}" data-i="${i}" aria-label="Open ${p.name}"><img src="${thumb(p.id)}" alt="" draggable="false"><span>${pad(i)} ${p.name}</span></a>`).join("");
+  tiles=[...ring.children];
+}
+function frame(t){
+  if(!run) return;
+  const dt=Math.min(50,t-(lastT||t)); lastT=t;
+  if(!drag){ ang+=vel*dt/16; vel+=((RM?0:-.06)-vel)*.02; }
+  const R=+ring.dataset.r, n=tiles.length;
+  ring.style.transform=`translateZ(${-R*0.35}px) rotateX(-9deg) rotateY(${ang}deg)`;
+  let best=-1, bz=-1e9;
+  tiles.forEach((el,i)=>{ const a=i*360/n; el.style.transform=`rotateY(${a}deg) translateZ(${R}px)`; const z=Math.cos((a+ang)*Math.PI/180); if(z>bz){bz=z;best=i;} el.style.opacity=(.35+.65*Math.max(0,(z+1)/2)).toFixed(2); });
+  tiles.forEach((el,i)=>el.classList.toggle("front",i===best));
+  requestAnimationFrame(frame);
+}
+function ringOn(on){ if(on&&!run){ run=true; lastT=0; requestAnimationFrame(frame); } else if(!on) run=false; }
+stage.addEventListener("pointerdown",e=>{ drag={x:e.clientX,a:ang,t:performance.now()}; moved=0; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x; moved=Math.max(moved,Math.abs(dx)); const na=drag.a+dx*.25; const now=performance.now(); vel=(na-ang)/Math.max(1,(now-drag.t))*16; drag.t=now; ang=na; });
+const end=()=>{ drag=null; };
+stage.addEventListener("pointerup",end); stage.addEventListener("pointercancel",end);
+stage.addEventListener("click",e=>{ if(moved>6){ e.preventDefault(); return; } },true);
+let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; build(); } });
+build();
+
+/* resume */
+const rz=$("#rz");
+document.addEventListener("click",e=>{ if(e.target.closest("[data-resume]")){ $("#rzimg").src=A+"me/resume.webp"; rz.classList.add("open"); document.body.style.overflow="hidden"; } });
+$("#rzx").onclick=()=>{ rz.classList.remove("open"); document.body.style.overflow=""; };
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&rz.classList.contains("open")) $("#rzx").click(); });
+
+route();
+</script>
+</body>
+</html>
