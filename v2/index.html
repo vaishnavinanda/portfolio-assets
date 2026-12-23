@@ -7,9 +7,9 @@
 <meta name="description" content="Vaishnavi Nanda Kandala. Licensed architect and Masters' Union PGP candidate. Ten independent brand studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0d0d;--mute:#8a8a8a;--line:#e6e6e6;--bg:#fff;--mono:"Space Mono",ui-monospace,Menlo,monospace;--head:"Archivo Black","Arial Black",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--ink:#0d0d0d;--mute:#8a8a8a;--line:#e6e6e6;--bg:#fff;--mono:"Space Mono",ui-monospace,Menlo,monospace;--sans:"Hanken Grotesk",system-ui,sans-serif;--head:"Archivo","Arial Narrow",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:16px;line-height:1.5;overflow-x:hidden}
@@ -99,7 +99,7 @@ main{padding-top:72px;min-height:100svh}
 .xr h3{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.05;text-transform:uppercase}
 .xr .r{font-size:13px;text-transform:uppercase;margin-top:6px;font-weight:700}
 .xr ul{list-style:none;margin-top:12px;font-size:14px;color:#333}
-.xr li{padding-left:16px;position:relative}
+.xr li{padding-left:24px;position:relative}
 .xr li::before{content:"—";position:absolute;left:0}
 .xr figure img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1);transition:filter .5s}
 .xr:hover figure img{filter:none}
@@ -123,6 +123,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .rz .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line)}
 .rz .body{flex:1;overflow:auto;padding:24px}
 .rz .body img{width:min(880px,100%);margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,.12)}
+
+
+/* ===== human pass ===== */
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:#151515}
+h1,.ph h1,.pj h1,.next b,.stat b,.xr h3,.ct .mail{font-family:var(--head);font-weight:800;font-stretch:72%;letter-spacing:-.01em}
+.ph h1{font-size:clamp(56px,14vw,220px);line-height:.82}
+.logo{font-family:var(--sans);font-weight:600;font-size:18px;text-transform:none;letter-spacing:0}
+nav a{font-family:var(--sans);font-weight:500;font-size:15px;text-transform:none}
+nav a::after{height:1px;bottom:12px}
+.intro{font-family:var(--sans);text-transform:none;font-size:17px;line-height:1.55;color:#222}
+.hint{font-family:var(--mono);text-transform:none}
+.tile span{font-family:var(--mono);text-transform:none}
+.row{font-family:var(--sans);text-transform:none;font-size:17px}
+.row>span:first-child,.row .y{font-family:var(--mono);font-size:13px;color:#777}
+.row .t{font-weight:600}
+.row .m{font-size:15px;color:#666}
+.pj .sub{font-family:var(--sans);font-weight:500;font-size:clamp(20px,2.2vw,28px);line-height:1.3;max-width:28ch;color:#222}
+.meta{font-family:var(--sans);text-transform:none;font-size:16px}
+.meta p:first-child{font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.note p:first-child{font-family:var(--mono);font-size:12px}
+.note h3{font-family:var(--sans);font-weight:500;font-size:clamp(24px,2.8vw,36px);line-height:1.25}
+.next small{font-family:var(--mono);text-transform:none}
+.ab h2{font-family:var(--sans);font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.28;letter-spacing:-.01em}
+.ab p{font-size:17px;color:#2b2b2b}
+.stat b{font-size:clamp(40px,4.6vw,68px)}
+.stat span{font-family:var(--sans);text-transform:none;font-size:15px}
+.btn{font-family:var(--sans);text-transform:none;font-size:15px;font-weight:600;border-width:1px;border-radius:999px;padding:0 22px}
+.xr .d{font-family:var(--mono);font-size:12px}
+.xr h3{font-size:clamp(28px,3vw,42px);text-transform:none}
+.xr .r{font-family:var(--sans);text-transform:none;font-size:15px;font-weight:500;color:#555}
+.xr ul{font-size:16px}
+.xr figcaption{font-family:var(--mono);text-transform:none}
+.awards div{font-family:var(--sans);text-transform:none;font-size:15px;color:#555}
+.awards b{color:#151515;font-weight:600}
+.ct .mail{font-stretch:80%;text-transform:none}
+.ct .line{font-family:var(--sans);text-transform:none;font-size:20px}
+footer .wrap{font-family:var(--mono);text-transform:none}
+.rz .bar b{font-family:var(--sans);text-transform:none}
+/* portrait: black & white, no box, fades into the page */
+.ab .pic{background:none;aspect-ratio:auto;max-width:520px;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+.ab .pic img{height:auto;filter:grayscale(1) contrast(1.08) brightness(1.02)}
 
 @media (max-width:900px){
   .ab{grid-template-columns:1fr}
@@ -189,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="wrap">
       <div class="ph"><h1>About</h1></div>
       <div class="ab">
-        <div class="pic"><img src="../me/hero-illustration.webp" alt="Portrait of Vaishnavi Nanda Kandala"></div>
+        <div class="pic"><img src="portrait-bw.webp" alt="Portrait of Vaishnavi Nanda Kandala"></div>
         <div>
           <h2>Why leave architecture? I'm not leaving design. I'm following it to where the decisions get made.</h2>
           <p>I trained as an architect at CSIIT, JNAFAU, finished in the top 5% of my batch, and I'm registered with the Council of Architecture. At The Figmentist I worked on around ₹45 Cr of interior projects and gave 30+ client presentations.</p>
