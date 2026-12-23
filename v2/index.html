@@ -329,11 +329,12 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 function ringOn(on){ if(on&&!run){ run=true; lastT=0; requestAnimationFrame(frame); } else if(!on) run=false; }
-stage.addEventListener("pointerdown",e=>{ drag={x:e.clientX,a:ang,t:performance.now()}; moved=0; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointerdown",e=>{ drag={x:e.clientX,a:ang,t:performance.now()}; moved=0; });
 stage.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x; moved=Math.max(moved,Math.abs(dx)); const na=drag.a+dx*.25; const now=performance.now(); vel=(na-ang)/Math.max(1,(now-drag.t))*16; drag.t=now; ang=na; });
 const end=()=>{ drag=null; };
+addEventListener("pointermove",e=>{ if(drag&&e.target.closest&&!e.target.closest("#stage")) drag=null; });
 stage.addEventListener("pointerup",end); stage.addEventListener("pointercancel",end);
-stage.addEventListener("click",e=>{ if(moved>6){ e.preventDefault(); return; } },true);
+stage.addEventListener("click",e=>{ if(moved>6){ e.preventDefault(); e.stopPropagation(); } },true);
 let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; build(); } });
 build();
 
