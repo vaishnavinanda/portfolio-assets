@@ -36,8 +36,10 @@ main{padding-top:72px;min-height:100svh}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 
 /* home ring */
-#home{height:calc(100svh - 72px);min-height:560px;position:relative;overflow:hidden}
-.stage{position:absolute;inset:0 0 120px;perspective:1400px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y}
+#home{height:calc((100svh - 72px) * 5);position:relative}
+.pin{position:sticky;top:72px;height:calc(100svh - 72px);min-height:520px;overflow:hidden}
+.count{position:absolute;left:24px;bottom:40px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.stage{position:absolute;inset:0 0 120px;perspective:1400px;perspective-origin:50% 40%}
 .stage:active{cursor:grabbing}
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .tile{position:absolute;width:var(--w);aspect-ratio:16/9;left:calc(var(--w)/-2);top:calc(var(--w)*-0.28125);transform-style:preserve-3d;backface-visibility:visible}
@@ -179,7 +181,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  #home{min-height:0;height:calc(100svh - 64px)}
+  #home{height:calc((100svh - 64px) * 5)}
+  .pin{top:64px;height:calc(100svh - 64px);min-height:0}
+  .count{left:16px;bottom:auto;top:16px}
   .stage{inset:30px 0 150px;perspective:1000px;perspective-origin:50% 42%}
   .tile span{font-size:12px}
   .intro{font-size:15px;line-height:1.5;bottom:22px}
@@ -221,7 +225,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .logo{font-size:15px}
   nav{gap:14px}
   nav a{font-size:12px}
-  #home{height:calc(100svh - 64px)}
   .stage{bottom:170px}
   .intro{font-size:12px;bottom:28px}
   .hint{display:none}
@@ -251,9 +254,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 <main>
   <section class="view" id="home" aria-label="Home">
+   <div class="pin">
     <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
     <p class="intro">I'm Vaishnavi Nanda, a licensed architect turned brand marketer, doing my PGP at Masters' Union. I spent years designing spaces for people. Now I study why they walk in, what they pick up, and why they come back.</p>
-    <p class="hint">Drag to spin · Click to open</p>
+    <p class="hint" id="hint">Scroll to browse ↓ · Click to open</p>
+    <p class="count" id="count">01 / 10</p>
+   </div>
   </section>
 
   <section class="view" id="works" aria-label="Works">
@@ -390,7 +396,7 @@ function route(){
 addEventListener("hashchange",route);
 
 /* 3D ring */
-const ring=$("#ring"), stage=$("#stage"); let tiles=[], ang=0, vel=RM?0:-.06, drag=null, run=false, lastT=0, moved=0;
+const ring=$("#ring"), stage=$("#stage"); let tiles=[], ang=0, target=0, run=false, lastT=0; const home=$("#home"), cnt=$("#count");
 function build(){
   const W=innerWidth, M=W<640, w=M?Math.min(W*.62,280):Math.min(W*.2,300), R=M?w*1.9:Math.min(W*.36,520);
   ring.style.setProperty("--w",w+"px"); ring.dataset.r=R;
@@ -400,21 +406,16 @@ function build(){
 function frame(t){
   if(!run) return; if(document.hidden){ lastT=0; requestAnimationFrame(frame); return; }
   const dt=Math.min(50,t-(lastT||t)); lastT=t;
-  if(!drag){ ang+=vel*dt/16; vel+=((RM?0:-.06)-vel)*.02; }
+  const span=Math.max(1,home.offsetHeight-home.querySelector(".pin").offsetHeight), pr=Math.min(1,Math.max(0,(scrollY-home.offsetTop+72)/span)); target=-pr*360*(tiles.length-1)/tiles.length; ang+=RM?(target-ang):(target-ang)*Math.min(1,dt/90);
   const R=+ring.dataset.r, n=tiles.length;
   ring.style.transform=`translateZ(${-R*(innerWidth<640?1.25:0.35)}px) rotateX(-9deg) rotateY(${ang}deg)`;
   let best=-1, bz=-1e9;
   tiles.forEach((el,i)=>{ const a=i*360/n; el.style.transform=`rotateY(${a}deg) translateZ(${R}px)`; const z=Math.cos((a+ang)*Math.PI/180); if(z>bz){bz=z;best=i;} el.style.opacity=(.35+.65*Math.max(0,(z+1)/2)).toFixed(2); });
-  tiles.forEach((el,i)=>el.classList.toggle("front",i===best));
+  tiles.forEach((el,i)=>el.classList.toggle("front",i===best)); const c=pad(best)+" / "+pad(tiles.length-1); if(cnt.textContent!==c) cnt.textContent=c;
   requestAnimationFrame(frame);
 }
 function ringOn(on){ if(on&&!run){ run=true; lastT=0; requestAnimationFrame(frame); } else if(!on) run=false; }
-stage.addEventListener("pointerdown",e=>{ drag={x:e.clientX,a:ang,t:performance.now()}; moved=0; });
-stage.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x; moved=Math.max(moved,Math.abs(dx)); const na=drag.a+dx*.25; const now=performance.now(); vel=(na-ang)/Math.max(1,(now-drag.t))*16; drag.t=now; ang=na; });
-const end=()=>{ drag=null; };
-addEventListener("pointermove",e=>{ if(drag&&e.target.closest&&!e.target.closest("#stage")) drag=null; });
-stage.addEventListener("pointerup",end); stage.addEventListener("pointercancel",end);
-stage.addEventListener("click",e=>{ if(moved>6){ e.preventDefault(); e.stopPropagation(); } },true);
+
 let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; build(); } });
 build();
 
