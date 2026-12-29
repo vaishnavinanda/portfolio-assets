@@ -208,6 +208,14 @@ a,button{-webkit-tap-highlight-color:transparent}
   .rz .body{padding:12px}
 }
 
+
+/* home composition: ring above, text below, never overlapping */
+.pin{display:flex;flex-direction:column}
+.pin .stage{position:relative;inset:auto;flex:1 1 auto;min-height:0}
+.pin .intro{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto;padding:18px 0 34px;width:min(600px,100% - 48px);font-size:16px;line-height:1.55;color:#333;flex:none}
+.pin .hint,.pin .count{bottom:38px}
+@media (max-width:640px){ .pin .intro{font-size:15px;padding:12px 0 24px;width:calc(100% - 32px)} }
+
 @media (max-width:900px){
   .ab{grid-template-columns:1fr}
   .ab .pic{max-width:420px}
@@ -309,7 +317,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="wrap ct">
       <div class="ph"><h1>Contact</h1></div>
       <a class="mail" href="mailto:vaishnavi.kandala2027@mastersunion.org">vaishnavi.kandala2027@<wbr>mastersunion.org</a>
-      <p class="line">Now hiring? I'm open to brand marketing roles.</p>
+      <p class="line">Now hiring? I'm open to roles in brand marketing, general management, founder's office and chief of staff.</p>
       <div class="acts">
         <a class="btn solid" href="mailto:vaishnavi.kandala2027@mastersunion.org">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/vaishnavi-nanda" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -398,7 +406,7 @@ addEventListener("hashchange",route);
 /* 3D ring */
 const ring=$("#ring"), stage=$("#stage"); let tiles=[], ang=0, target=0, run=false, lastT=0; const home=$("#home"), cnt=$("#count");
 function build(){
-  const W=innerWidth, M=W<640, w=M?Math.min(W*.62,280):Math.min(W*.2,300), R=M?w*1.9:Math.min(W*.36,520);
+  const W=innerWidth, M=W<640, SH=stage.clientHeight||400, w=Math.min(M?Math.min(W*.62,280):Math.min(W*.19,290), (SH*.5-34)/(M?0.95:0.82)), R=M?w*1.9:Math.min(W*.34,w*1.85);
   ring.style.setProperty("--w",w+"px"); ring.dataset.r=R;
   ring.innerHTML=P.map((p,i)=>`<a class="tile" href="#/work/${p.id}" data-i="${i}" aria-label="Open ${p.name}"><img src="${thumb(p.id)}" alt="" draggable="false"><span>${pad(i)} ${p.name}</span></a>`).join("");
   tiles=[...ring.children];
@@ -416,8 +424,8 @@ function frame(t){
 }
 function ringOn(on){ if(on&&!run){ run=true; lastT=0; requestAnimationFrame(frame); } else if(!on) run=false; }
 
-let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; build(); } });
-build();
+let lw=innerWidth, lh=innerHeight; addEventListener("resize",()=>{ if(innerWidth!==lw||Math.abs(innerHeight-lh)>120){ lw=innerWidth; lh=innerHeight; build(); } });
+requestAnimationFrame(build);
 
 /* resume */
 const rz=$("#rz");
